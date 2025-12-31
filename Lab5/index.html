@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Медицинские карты - Демонстрация</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 40px;
+        padding: 30px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        color: #2c3e50;
+        margin-bottom: 10px;
+        font-size: 2.5em;
+      }
+
+      .subtitle {
+        color: #7f8c8d;
+        font-size: 1.2em;
+        margin-bottom: 20px;
+      }
+
+      .demo-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin-bottom: 40px;
+      }
+
+      .card {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .card h3 {
+        color: #3498db;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #f0f0f0;
+      }
+
+      .info {
+        background: #f8f9fa;
+        border-left: 4px solid #3498db;
+        padding: 15px;
+        margin-top: 20px;
+        border-radius: 0 8px 8px 0;
+      }
+
+      .info h4 {
+        color: #2c3e50;
+        margin-bottom: 10px;
+      }
+
+      .console {
+        background: #1e1e1e;
+        color: #00ff00;
+        padding: 20px;
+        border-radius: 8px;
+        font-family: "Courier New", monospace;
+        overflow-x: auto;
+        margin-top: 20px;
+        min-height: 200px;
+      }
+
+      .console-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        color: #ccc;
+      }
+
+      .controls {
+        display: flex;
+        gap: 15px;
+        margin-top: 25px;
+        flex-wrap: wrap;
+      }
+
+      button {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 8px;
+        background: #3498db;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+
+      button:hover {
+        background: #2980b9;
+      }
+
+      button.secondary {
+        background: #95a5a6;
+      }
+
+      button.secondary:hover {
+        background: #7f8c8d;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 40px;
+        padding: 20px;
+        color: #7f8c8d;
+        font-size: 0.9em;
+      }
+
+      @media (max-width: 768px) {
+        .demo-section {
+          grid-template-columns: 1fr;
+        }
+
+        h1 {
+          font-size: 2em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🏥 Система электронных медицинских карт</h1>
+        <p class="subtitle">
+          Демонстрация работы с классами в JavaScript (ES6 Modules)
+        </p>
+      </header>
+
+      <main>
+        <section class="demo-section">
+          <div class="card">
+            <h3>📋 О проекте</h3>
+            <p>Проект демонстрирует работу с классами в JavaScript, включая:</p>
+            <ul style="margin-left: 20px; margin-top: 10px">
+              <li>Наследование классов</li>
+              <li>Использование геттеров и сеттеров</li>
+              <li>Приватные методы и свойства</li>
+              <li>Статические методы</li>
+              <li>Модульную систему ES6</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>⚙️ Используемые технологии</h3>
+            <div class="info">
+              <h4>ES6 Modules</h4>
+              <p>Импорт/экспорт классов между файлами</p>
+            </div>
+            <div class="info">
+              <h4>Классы ES6</h4>
+              <p>Наследование, инкапсуляция, полиморфизм</p>
+            </div>
+            <div class="info">
+              <h4>Приватные поля</h4>
+              <p>Использование синтаксиса # для приватных свойств</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="card">
+          <h3>🖥️ Консоль вывода</h3>
+          <div class="console-header">
+            <span>Console Output</span>
+            <span>Status: Ready</span>
+          </div>
+          <div class="console" id="output">
+            <!-- Здесь будет вывод из console.log -->
+          </div>
+
+          <div class="controls">
+            <button onclick="runDemo()">▶️ Запустить демонстрацию</button>
+            <button onclick="clearConsole()" class="secondary">
+              🗑️ Очистить консоль
+            </button>
+            <button onclick="testMethods()" class="secondary">
+              🔧 Тестировать методы
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <footer>
+        <p>
+          Проект "Электронная медицинская карта" | Демонстрация ООП в JavaScript
+        </p>
+        <p>Используются ES6 Modules, классы, геттеры/сеттеры</p>
+      </footer>
+    </div>
+
+    <script type="module">
+      // Перехватываем console.log для отображения в интерфейсе
+      const originalLog = console.log;
+      const consoleOutput = document.getElementById("output");
+
+      console.log = function (...args) {
+        originalLog.apply(console, args);
+        const line = document.createElement("div");
+        line.textContent = args
+          .map((arg) =>
+            typeof arg === "object" ? JSON.stringify(arg, null, 2) : String(arg)
+          )
+          .join(" ");
+        consoleOutput.appendChild(line);
+        consoleOutput.scrollTop = consoleOutput.scrollHeight;
+      };
+
+      console.error = function (...args) {
+        originalLog.apply(console, args);
+        const line = document.createElement("div");
+        line.style.color = "#ff4444";
+        line.textContent = "❌ " + args.join(" ");
+        consoleOutput.appendChild(line);
+        consoleOutput.scrollTop = consoleOutput.scrollHeight;
+      };
+
+      // Глобальные переменные для демонстрации
+      let demoRecords = [];
+
+      async function runDemo() {
+        consoleOutput.innerHTML = "";
+        console.log("=== 🚀 Запуск демонстрации ===\n");
+
+        try {
+          const module = await import("./index.js");
+
+          console.log("✅ Модуль успешно загружен");
+          console.log("=== Демонстрация завершена ===");
+          console.log(
+            "\n📋 Проверьте консоль разработчика (F12) для полного вывода"
+          );
+        } catch (error) {
+          console.error("Ошибка загрузки модуля:", error.message);
+        }
+      }
+
+      function clearConsole() {
+        consoleOutput.innerHTML = "";
+        console.log("Консоль очищена");
+      }
+
+      async function testMethods() {
+        consoleOutput.innerHTML = "";
+        console.log("=== 🔧 Тестирование методов ===\n");
+
+        try {
+          const { ElectronicMedicalRecord } = await import(
+            "./ElectronicMedicalRecord.js"
+          );
+
+          const testRecord = new ElectronicMedicalRecord(
+            "Тестовый Пациент",
+            "Тестовый диагноз",
+            new Date(2024, 5, 1),
+            true
+          );
+
+          console.log("📝 Создана тестовая запись:");
+          testRecord.show();
+
+          console.log("\n🔄 Тест геттеров:");
+          console.log("Имя пациента:", testRecord.patientName);
+          console.log("Диагноз:", testRecord.diagnosis);
+          console.log("Цифровая подпись:", testRecord.isDigitalSignature);
+
+          console.log("\n✏️ Тест сеттеров:");
+          testRecord.patientName = "Обновленное Имя";
+          testRecord.diagnosis = "Обновленный диагноз";
+          console.log("Данные обновлены");
+          testRecord.show();
+
+          console.log("\n✅ Тестирование завершено");
+        } catch (error) {
+          console.error("Ошибка тестирования:", error.message);
+        }
+      }
+
+      window.runDemo = runDemo;
+      window.clearConsole = clearConsole;
+      window.testMethods = testMethods;
+
+      console.log("✅ Система готова к работе");
+      console.log('Нажмите "Запустить демонстрацию" для начала');
+    </script>
+  </body>
+</html>
